@@ -18,3 +18,9 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Animation du hero (dégradé conique tournant) */
+@keyframes hero-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
