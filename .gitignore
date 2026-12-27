@@ -9,3 +9,4 @@ coverage/
 
 # Anciennes sauvegardes locales
 *.ancien-*
+dist
