@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { loadShoppingCart, saveShoppingCart } from '../utils/storage';
+import { mergeConsolidatedItems } from '../utils/batchCooking';
 
 const ShoppingCartContext = createContext();
 
@@ -26,6 +27,12 @@ export const ShoppingCartProvider = ({ children }) => {
     });
 
     setCartItems(prev => [...prev, ...newItems]);
+    return newItems.length;
+  };
+
+  const addConsolidatedItems = (newItems, { replace = false } = {}) => {
+    if (!Array.isArray(newItems) || newItems.length === 0) return 0;
+    setCartItems(prev => (replace ? newItems : mergeConsolidatedItems(prev, newItems)));
     return newItems.length;
   };
 
@@ -68,6 +75,7 @@ export const ShoppingCartProvider = ({ children }) => {
       value={{
         cartItems,
         addIngredientsFromRecipe,
+        addConsolidatedItems,
         addCustomItem,
         toggleItemCompleted,
         removeCartItem,
