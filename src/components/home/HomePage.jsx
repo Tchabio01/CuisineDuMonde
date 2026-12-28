@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeroGreeting } from './HeroGreeting';
+import { StreakWarning } from './StreakWarning';
 import { QuickActions } from './QuickActions';
 import { StatsCards } from './StatsCards';
 import { PantryPreview } from './PantryPreview';
@@ -14,6 +15,7 @@ export function HomePage({
 }) {
   return (
     <div className="space-y-6 pb-4">
+      <StreakWarning onNavigate={onNavigate} />
       <HeroGreeting onNavigate={onNavigate} />
       <QuickActions onNavigate={onNavigate} />
       <AchievementsCard />

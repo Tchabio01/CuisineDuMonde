@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { BottomNav } from './components/layout/BottomNav';
 import { FilterBar } from './components/recipes/FilterBar';
@@ -13,12 +13,17 @@ import { SponsoredCard } from './components/monetization/SponsoredCard';
 import { PremiumModal } from './components/monetization/PremiumModal';
 import { RECIPES } from './data/recipesData';
 import { normalizeText } from './utils/recipeMatcher';
+import { scheduleFromSettings } from './utils/reminders';
 import { Sparkles, Compass, Flame, ChefHat } from 'lucide-react';
 
 export function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [premiumModalRecipe, setPremiumModalRecipe] = useState(null);
+
+  useEffect(() => {
+    scheduleFromSettings();
+  }, []);
 
   // Filters State
   const [searchQuery, setSearchQuery] = useState('');
