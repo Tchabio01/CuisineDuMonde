@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useFavorites } from '../../context/FavoritesContext';
 import { useShoppingCart } from '../../context/ShoppingCartContext';
+import { CookButton } from './CookButton';
 
 export const RecipeDetailModal = ({ recipe, onClose }) => {
   if (!recipe) return null;
@@ -254,6 +255,11 @@ export const RecipeDetailModal = ({ recipe, onClose }) => {
                 );
               })}
             </div>
+          </div>
+
+          {/* Bouton : j'ai cuisiné cette recette */}
+          <div className="border-t border-stone-100 pt-5">
+            <CookButton recipe={recipe} />
           </div>
         </div>
       </div>
