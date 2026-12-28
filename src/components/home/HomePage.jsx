@@ -4,6 +4,7 @@ import { QuickActions } from './QuickActions';
 import { StatsCards } from './StatsCards';
 import { PantryPreview } from './PantryPreview';
 import { DailyRecipes } from './DailyRecipes';
+import { AchievementsCard } from './AchievementsCard';
 
 export function HomePage({
   recipes,
@@ -15,6 +16,7 @@ export function HomePage({
     <div className="space-y-6 pb-4">
       <HeroGreeting onNavigate={onNavigate} />
       <QuickActions onNavigate={onNavigate} />
+      <AchievementsCard />
       <StatsCards totalRecipes={recipes.length} />
       <PantryPreview
         recipes={recipes}
